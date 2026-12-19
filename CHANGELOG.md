@@ -7,6 +7,17 @@ own `package.json`.
 This file documents the template itself — `npm run init` removes it so each module
 generated from the template starts its own history.
 
+## [Unreleased]
+
+### Changed
+- The e2e harness is the `foundry-test` package (`rune-goblin/foundry-test`). `playwright.config.ts`
+  calls its `defineFoundryConfig()`, and specs import `test` / `expect` from it. The copied
+  harness (`scripts/setup-test-env.ts`, `scripts/start-test-env.sh`, `src/tests/e2e/global-setup.ts`,
+  `src/tests/e2e/fixtures/`, `src/tests/e2e/README.md`) is gone. Build the shared world with
+  `npx foundry-test create-world`; reports land in `test/e2e-report/` and `test/e2e-results/`.
+- The `foundry-module` skill comes from the `foundry` plugin, enabled in `.claude/settings.json`;
+  the copy in `.claude/skills/` is gone. Testing moved to the plugin's `foundry-testing` skill.
+
 ## [0.1.0] — 2026-08-22
 
 First release. Forked from `runegoblin-foundrytemplate` (the PF2e template) at `c7ab8d5`,
